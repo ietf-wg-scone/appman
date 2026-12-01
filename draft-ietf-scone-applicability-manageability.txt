@@ -5,12 +5,12 @@
 Standard Communication with Network Elements                   S. Mishra
 Internet-Draft                                                   Verizon
 Intended status: Informational                                 Z. Sarker
-Expires: 27 May 2027                                               Nokia
+Expires: 4 June 2027                                               Nokia
                                                                 A. Tomar
                                                                     Meta
                                                                 K. Abbas
                                                                  Verizon
-                                                        23 November 2026
+                                                         1 December 2026
 
 
                  Manageability Considerations for SCONE
@@ -50,7 +50,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 27 May 2027.
+   This Internet-Draft will expire on 4 June 2027.
 
 Copyright Notice
 
@@ -310,7 +310,12 @@ Table of Contents
    to elapse, to minimize the application's reaction time to the new
    limit (see Section 7.1.1 of [SCONE]).  How soon the application sees
    the change depends on when the endpoint next sends a SCONE packet,
-   since the network element cannot originate one.
+   since the network element cannot originate one.  Updating early
+   mainly helps when throughput advice decreases.  The advice in effect
+   is the lowest throughput advice received during the previous
+   monitoring period (Section 5.4 of [SCONE]).  An increase in
+   throughput advice therefore does not take effect until no lower
+   advice has been received for a full monitoring period.
 
 3.7.  Presence of Multiple SCONE Network Elements On the Data Path
 
@@ -344,7 +349,11 @@ Table of Contents
 
    If no SCONE-capable element is present on the new path, the previous
    advice expires after a monitoring period (Section 5.4 of [SCONE]) and
-   the application operates without SCONE-advised limits.
+   the application operates without SCONE-advised limits.  The same
+   applies on any path when no updated advice is received for a
+   monitoring period, for example because a SCONE-capable network
+   element no longer has the policy information for the flow, or because
+   the SCONE packets carrying advice were lost.
 
 3.9.  Monitoring and Logging
 
