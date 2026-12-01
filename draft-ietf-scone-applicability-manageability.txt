@@ -13,16 +13,16 @@ Expires: 4 June 2027                                               Nokia
                                                          1 December 2026
 
 
-                 Manageability Considerations for SCONE
+         Manageability and Operational Considerations for SCONE
           draft-ietf-scone-applicability-manageability-latest
 
 Abstract
 
-   This document describes the manageability considerations for network
-   operators for providing throughput advice to application endpoints.
-   This guidance is specifically addressed within the context of
-   communication networks utilizing the Standard Communication with
-   Network Elements (SCONE) protocol [SCONE].
+   This document describes the manageability and operational
+   considerations for network operators for providing throughput advice
+   to application endpoints.  This guidance is specifically addressed
+   within the context of communication networks utilizing the Standard
+   Communication with Network Elements (SCONE) protocol [SCONE].
 
 Discussion Venues
 
@@ -108,15 +108,16 @@ Table of Contents
    direction of the observed traffic.  This allows applications,
    particularly those using Adaptive bitrate (ABR) mechanisms, to
    proactively align their transmission rates with network policies.
-   This document addresses the manageability considerations for
-   deploying the SCONE protocol within communication networks.  The
-   SCONE core protocol specification provides guidance for network
-   deployment, specifically details on how to apply throughput advice
-   signals in the SCONE header, on protocol requirements on flow
-   monitoring and considerations for flows that exceed throughput advice
-   (see Section 7 of [SCONE]).  This document complements this guidance
-   by discussing various deployment options and providing additional
-   manageability considerations for network operators.
+   This document addresses the manageability and operational
+   considerations for deploying the SCONE protocol within communication
+   networks.  The SCONE core protocol specification provides guidance
+   for network deployment, specifically details on how to apply
+   throughput advice signals in the SCONE header, on protocol
+   requirements on flow monitoring and considerations for flows that
+   exceed throughput advice (see Section 7 of [SCONE]).  This document
+   complements this guidance by discussing various deployment options
+   and providing additional manageability and operational considerations
+   for network operators.
 
 1.1.  SCONE Protocol Overview and Network Element Function
 

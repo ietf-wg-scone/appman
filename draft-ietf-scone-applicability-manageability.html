@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta content="Common,Latin" name="scripts">
 <meta content="initial-scale=1.0" name="viewport">
-<title>Manageability Considerations for SCONE</title>
+<title>Manageability and Operational Considerations for SCONE</title>
 <meta content="Sanjay Mishra" name="author">
 <meta content="Zaheduzzaman Sarker" name="author">
 <meta content="Anoop Tomar" name="author">
 <meta content="Khurram Abbas" name="author">
 <meta content="
-       This document describes the manageability considerations for network operators
+       This document describes the manageability and operational considerations for network operators
 for providing throughput advice to
 application endpoints. This guidance is specifically addressed within the context of
 communication networks utilizing the Standard Communication with Network Elements (SCONE) protocol  . 
@@ -1050,7 +1050,7 @@ svg {
 <table class="ears">
 <thead><tr>
 <td class="left">Internet-Draft</td>
-<td class="center">SCONE Manageability</td>
+<td class="center">SCONE Manageability and Operations</td>
 <td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
@@ -1095,10 +1095,10 @@ svg {
 </dd>
 </dl>
 </div>
-<h1 id="title">Manageability Considerations for SCONE</h1>
+<h1 id="title">Manageability and Operational Considerations for SCONE</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
-<p id="section-abstract-1">This document describes the manageability considerations for network operators
+<p id="section-abstract-1">This document describes the manageability and operational considerations for network operators
 for providing throughput advice to
 application endpoints. This guidance is specifically addressed within the context of
 communication networks utilizing the Standard Communication with Network Elements (SCONE) protocol <span>[<a href="#SCONE" class="cite xref">SCONE</a>]</span>.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
@@ -1255,13 +1255,13 @@ communication networks utilizing the Standard Communication with Network Element
 <p id="section-1-1">The SCONE protocol <span>[<a href="#SCONE" class="cite xref">SCONE</a>]</span> provides a signaling mechanism that enables on-path, SCONE-capable network elements to communicate "throughput advice", the advisory maximum sustainable throughput, to application endpoints via SCONE packets in the communication networks.<a href="#section-1-1" class="pilcrow">¶</a></p>
 <p id="section-1-2">Network elements that are aware of a rate limit can send notifications of the advisory maximum sustainable throughput in each direction of the observed traffic. This allows applications, particularly those using Adaptive bitrate (ABR)
 mechanisms, to proactively align their transmission rates with network policies. This document addresses the
-manageability considerations for deploying the SCONE protocol within communication networks.
+manageability and operational considerations for deploying the SCONE protocol within communication networks.
 The SCONE core protocol specification provides guidance for network deployment,
 specifically details on how to apply throughput advice signals in the SCONE header,
 on protocol requirements on flow monitoring and considerations for flows that exceed
 throughput advice (see <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-scone-protocol-11#section-7" class="relref">Section 7</a> of [<a href="#SCONE" class="cite xref">SCONE</a>]</span>). This document complements this guidance
-by discussing various deployment options and providing additional manageability
-considerations for network operators.<a href="#section-1-2" class="pilcrow">¶</a></p>
+by discussing various deployment options and providing additional manageability and
+operational considerations for network operators.<a href="#section-1-2" class="pilcrow">¶</a></p>
 <div id="scone-overview">
 <section id="section-1.1">
         <h3 id="name-scone-protocol-overview-and">
