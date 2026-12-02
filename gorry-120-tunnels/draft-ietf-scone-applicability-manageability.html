@@ -1675,34 +1675,26 @@ traffic engineering. A SCONE-capable network element can only provide throughput
 advice to a flow if it can identify that flow's SCONE packets.<a href="#section-3.13-1" class="pilcrow">¶</a></p>
 <p id="section-3.13-2">If a tunnel encrypts the traffic it carries, network elements between the tunnel
 endpoints cannot see the inner SCONE packets, and the inner flow receives no
-throughput advice from them. A tunnel endpoint that implements the SCONE network
-element function can still provide throughput advice to the inner flow. If the
-encapsulation is not encrypted, only a network element configured to parse the
-encapsulation headers can identify the inner SCONE packets. In either case,
-receiving no throughput advice does not mean that no limits apply on the path
-(<span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-scone-protocol-11#section-5.4" class="relref">Section 5.4</a> of [<a href="#SCONE" class="cite xref">SCONE</a>]</span>).<a href="#section-3.13-2" class="pilcrow">¶</a></p>
-<p id="section-3.13-3">SCONE is negotiated by QUIC endpoints, so a tunnel can use SCONE only if the
-tunnel is itself a QUIC connection, such as one using MASQUE
-<span>[<a href="#I-D.schinazi-masque-proxy" class="cite xref">I-D.schinazi-masque-proxy</a>]</span>. QUIC flows that the tunnel carries can also use
-SCONE. When such a tunnel carries one SCONE-capable flow, a SCONE-capable network
-element on the path of the tunnel can provide throughput advice only to the
-tunnel, which is the outermost flow (<span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-scone-protocol-11#section-3.3" class="relref">Section 3.3</a> of [<a href="#SCONE" class="cite xref">SCONE</a>]</span>).
-As for any tunnel, a tunnel endpoint can provide throughput advice to the inner
-flows. This document does not specify how it takes the tunnel's throughput advice
-into account.<a href="#section-3.13-3" class="pilcrow">¶</a></p>
-<p id="section-3.13-4">When a tunnel carries multiple flows, throughput advice on the tunnel applies to
-the tunnel as a whole. Throughput advice that a tunnel endpoint provides to an
-inner flow applies to that flow only. Which inner flows receive throughput advice
-is a matter of local policy at the tunnel endpoint. If a tunnel endpoint is also
-the application endpoint, a QUIC flow tunneled in QUIC might therefore have
-multiple, independent pieces of throughput advice.<a href="#section-3.13-4" class="pilcrow">¶</a></p>
-<p id="section-3.13-5">If only some of the traffic in the tunnel follows throughput advice, for example
-because the tunnel also carries traffic that does not use SCONE, the tunnel's
-throughput can exceed the throughput advice provided for the tunnel
-(<span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-scone-protocol-11#section-3.5" class="relref">Section 3.5</a> of [<a href="#SCONE" class="cite xref">SCONE</a>]</span>).<a href="#section-3.13-5" class="pilcrow">¶</a></p>
-<p id="section-3.13-6">SCONE on a QUIC-based tunnel can also enable throughput advice for tunneled non-QUIC
-traffic, but only if there is an interface or mechanism at the tunnel endpoint
-that provides the throughput advice to the application.<a href="#section-3.13-6" class="pilcrow">¶</a></p>
+throughput advice from them. If the encapsulation is not encrypted, a network
+element configured to parse the encapsulation headers can identify the inner SCONE
+packets, and no specific considerations apply.<a href="#section-3.13-2" class="pilcrow">¶</a></p>
+<p id="section-3.13-3">Because SCONE works only with QUIC, a tunnel can use it only if the tunnel is
+itself a QUIC connection, such as one using MASQUE <span>[<a href="#I-D.schinazi-masque-proxy" class="cite xref">I-D.schinazi-masque-proxy</a>]</span>.
+SCONE can then be used both on the tunnel and on the QUIC flows it carries. When
+such a tunnel carries one SCONE-capable flow, a SCONE-capable network element on
+the path of the tunnel can provide throughput advice only to the tunnel, which is
+the outermost flow (<span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-scone-protocol-11#section-3.3" class="relref">Section 3.3</a> of [<a href="#SCONE" class="cite xref">SCONE</a>]</span>). The tunnel's throughput advice
+reaches a tunnel endpoint, which can follow it like any other QUIC endpoint. If it
+also acts as a SCONE network element for the inner flows, it might use the
+tunnel's advice as input when providing throughput advice to the inner flows.
+Which inner flows receive throughput advice, and how the tunnel's advice is taken
+into account, is a matter of local policy at the tunnel endpoint and is not
+specified in this document.<a href="#section-3.13-3" class="pilcrow">¶</a></p>
+<p id="section-3.13-4">Throughput advice from a network element on the path of a tunnel applies to the
+tunnel as a whole, not to any inner flow (<span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-scone-protocol-11#section-3.3" class="relref">Section 3.3</a> of [<a href="#SCONE" class="cite xref">SCONE</a>]</span>). If a tunnel
+endpoint is also the application endpoint, a QUIC flow tunneled in QUIC can have
+two independent pieces of throughput advice: one for the tunnel and one for the
+inner flow.<a href="#section-3.13-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="interworking-with-other-congestion-management-mechanisms">
