@@ -5,24 +5,24 @@
 Standard Communication with Network Elements                   S. Mishra
 Internet-Draft                                                   Verizon
 Intended status: Informational                                 Z. Sarker
-Expires: 19 May 2027                                               Nokia
+Expires: 5 June 2027                                               Nokia
                                                                 A. Tomar
                                                                     Meta
                                                                 K. Abbas
                                                                  Verizon
-                                                        15 November 2026
+                                                         2 December 2026
 
 
-                 Manageability Considerations for SCONE
+         Manageability and Operational Considerations for SCONE
           draft-ietf-scone-applicability-manageability-latest
 
 Abstract
 
-   This document describes the manageability considerations for network
-   operators for providing throughput advice to application endpoints.
-   This guidance is specifically addressed within the context of
-   communication networks utilizing the Standard Communication with
-   Network Elements (SCONE) protocol [SCONE].
+   This document describes the manageability and operational
+   considerations for network operators for providing throughput advice
+   to application endpoints.  This guidance is specifically addressed
+   within the context of communication networks utilizing the Standard
+   Communication with Network Elements (SCONE) protocol [SCONE].
 
 Discussion Venues
 
@@ -50,7 +50,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 19 May 2027.
+   This Internet-Draft will expire on 5 June 2027.
 
 Copyright Notice
 
@@ -103,32 +103,34 @@ Table of Contents
    application endpoints via SCONE packets in the communication
    networks.
 
-   Network elements capable of rate limiting can send notifications of
-   the advisory maximum sustainable throughput in each direction of the
-   observed traffic.  This allows applications, particularly those using
-   Adaptive bitrate (ABR) mechanisms,to proactively align their
-   transmission rates with network policies.  This document addresses
-   the manageability considerations for deploying the SCONE protocol
-   within communication networks.  The SCONE core protocol specification
-   provides guidance for network deployment, specifically details on how
-   to apply throughput advice signals in the SCONE header, on protocol
+   Network elements that are aware of a rate limit can send
+   notifications of the advisory maximum sustainable throughput in each
+   direction of the observed traffic.  This allows applications,
+   particularly those using Adaptive bitrate (ABR) mechanisms, to
+   proactively align their transmission rates with network policies.
+   This document addresses the manageability and operational
+   considerations for deploying the SCONE protocol within communication
+   networks.  The SCONE core protocol specification provides guidance
+   for network deployment, specifically details on how to apply
+   throughput advice signals in the SCONE header, on protocol
    requirements on flow monitoring and considerations for flows that
    exceed throughput advice (see Section 7 of [SCONE]).  This document
    complements this guidance by discussing various deployment options
-   and providing additional manageability considerations for network
-   operators.
+   and providing additional manageability and operational considerations
+   for network operators.
 
 1.1.  SCONE Protocol Overview and Network Element Function
 
    Deploying SCONE in a communication network involves the application
    endpoints and any SCONE-capable network elements along the path of a
-   flow of QUIC UDP datagrams.  SCONE is used on a QUIC flow only when
-   its application endpoints support it.  SCONE packets are QUIC long
-   header packets carrying a SCONE-specific version number, coalesced
-   into the same UDP datagram as the QUIC packets they accompany.  This
-   ensures that network elements that forward QUIC packets also forward
-   the SCONE packets.  Any network element can implement the SCONE
-   network element function that sets the throughput advice.
+   flow of QUIC [QUIC] UDP datagrams.  SCONE is used on a QUIC flow only
+   when its application endpoints support it.  SCONE packets are QUIC
+   long header packets carrying a SCONE-specific version number,
+   coalesced into the same UDP datagram as the QUIC packets they
+   accompany.  This ensures that network elements that forward QUIC
+   packets also forward the SCONE packets.  Any network element can
+   implement the SCONE network element function that sets the throughput
+   advice.
 
    To participate in SCONE, a network element is assumed to have the
    functional capability to identify and track SCONE-capable QUIC flows,
@@ -182,9 +184,9 @@ Table of Contents
    updates its value based on the configured policy for that flow or
    network scope, without needing to maintain active per-flow state.
 
-   While the signaling itself is stateless, managing the operational
-   lifecycle of a SCONE deployment may require establishing and
-   maintaining per-flow context.  Specifically, to execute the
+   While the signaling itself is stateless, some functions for managing
+   the operational lifecycle of a SCONE deployment require establishing
+   and maintaining per-flow context.  Specifically, to execute the
    monitoring, logging, and flow measurement functions detailed later in
    this document (see Section 3.10), the network element has to track
    the flow's throughput over multiple monitoring periods.  This per-
@@ -309,7 +311,12 @@ Table of Contents
    to elapse, to minimize the application's reaction time to the new
    limit (see Section 7.1.1 of [SCONE]).  How soon the application sees
    the change depends on when the endpoint next sends a SCONE packet,
-   since the network element cannot originate one.
+   since the network element cannot originate one.  Updating early
+   mainly helps when throughput advice decreases.  The advice in effect
+   is the lowest throughput advice received during the previous
+   monitoring period (Section 5.4 of [SCONE]).  An increase in
+   throughput advice therefore does not take effect until no lower
+   advice has been received for a full monitoring period.
 
 3.7.  Presence of Multiple SCONE Network Elements On the Data Path
 
@@ -343,7 +350,11 @@ Table of Contents
 
    If no SCONE-capable element is present on the new path, the previous
    advice expires after a monitoring period (Section 5.4 of [SCONE]) and
-   the application operates without SCONE-advised limits.
+   the application operates without SCONE-advised limits.  The same
+   applies on any path when no updated advice is received for a
+   monitoring period, for example because a SCONE-capable network
+   element no longer has the policy information for the flow, or because
+   the SCONE packets carrying advice were lost.
 
 3.9.  Monitoring and Logging
 
@@ -406,8 +417,8 @@ Table of Contents
    flows against the highest throughput limit advised over the preceding
    two monitoring periods (a span of 134 seconds).  If a network element
    cannot update the throughput advice in every traversing SCONE packet,
-   operators might configure an even longer sliding window to account
-   for the possibility of packet loss.
+   operators might configure an even longer sliding window (Section 5.2
+   of [SCONE]) to account for the possibility of packet loss.
 
    Section 7.2 of [SCONE] explains that the second monitoring period in
    this window compensates for SCONE packets not being delivered
@@ -431,11 +442,6 @@ Table of Contents
    this reliably, weighing the added tracking complexity and how a
    missed update is treated against the benefit of a faster measurement
    cycle.
-
-   To simplify the measurement function, reduce computational load, or
-   offload this function to another node in the network, operators can
-   select any value larger than the baseline 67 second window
-   (Section 5.2 of [SCONE]) for their measurement and averaging period.
 
    Because some applications will not support SCONE, and others either
    will not or cannot follow the provided throughput advice, operators
@@ -474,27 +480,27 @@ Table of Contents
 
    Monitoring-based rate enforcement mode:  Operators that use rate
       limits might disable rate enforcement for SCONE flows and only
-      enable it dynamically if a SCONE flow is detected to not apply the
-      limit itself.  This mode saves network processing and buffer
-      resources for flows that follow the advice but requires flow
-      monitoring as described in Section 3.10.
+      enable it dynamically if a SCONE flow is detected not to follow
+      the throughput advice.  This mode saves network processing and
+      buffer resources for flows that follow the advice but requires
+      flow monitoring as described in Section 3.10.
 
    Unconditional rate enforcement mode:  While SCONE is designed
       independent of any enforcement mechanism and it is therefore
       possible to statically enforce rate limits even when SCONE is
       used, this deployment is not recommended as it can risk worse
-      performance.  Doing so will remove most of the positive effects
-      that SCONE provides, both in terms of end-user QoE and for network
-      simplifications.  This is because, SCONE enables traffic
-      characteristic aware application driven bit-rate regulation but on
-      the other hand in-network rate limiters enforces the rate-limits
-      arbitrarily and indiscriminately without being aware of traffic
-      characteristics.  Therefore if unconditional rate enforcement mode
-      is used, the in-network enforced rate needs to be significantly
-      higher than the SCONE throughput advice just to guard against
-      worst case scenario.  This mode does not require flow monitoring
-      but may realize less network savings and may risk unwanted
-      application impairments.
+      performance.  Enforcing a static rate limit in addition to SCONE
+      throughput advice reduces the benefits that SCONE provides, both
+      for end-user QoE and for network simplification.  This is because
+      SCONE lets the application adapt its bitrate to the
+      characteristics of its own traffic, whereas an in-network rate
+      limiter enforces a limit on all traffic without regard to those
+      characteristics.  Therefore, if unconditional rate enforcement is
+      used, the enforced rate needs to be set well above the throughput
+      advice, so that applications that follow the advice are not
+      penalized by short-term rate variations such as bursts.  This mode
+      does not require flow monitoring but may realize less network
+      savings and may risk unwanted application impairments.
 
 3.12.  Network Integration of SCONE In-Band Signaling
 
@@ -511,52 +517,48 @@ Table of Contents
 
 3.13.  Tunnels and Encapsulation
 
-   Encapsulation is common in networks, for example for VPNs or traffic
-   engineering.  A SCONE-capable network element can only provide
-   throughput advice to a flow if it can identify that flow's SCONE
-   packets.  When a flow is carried inside a tunnel or other
-   encapsulation, a network element that sees only the outer packets
-   might not be able to identify the inner SCONE packets.  The inner
-   flow then receives no throughput advice from that network element.
+   Tunnels and other encapsulation are common in networks, for example
+   for VPNs or traffic engineering.  A SCONE-capable network element can
+   only provide throughput advice to a flow if it can identify that
+   flow's SCONE packets.
 
-   SCONE does not depend on MASQUE or any other tunneling mechanism, but
-   it can be used both on a QUIC-based tunnel, such as one using MASQUE
-   [I-D.schinazi-masque-proxy], and on the flows that the tunnel
-   carries.  When a QUIC-based tunnel carries one SCONE-capable flow,
-   and a SCONE-capable network element is on the path of the tunnel,
-   that network element can provide throughput advice only to the
-   tunnel, which is the outermost flow (Section 3.3 of [SCONE]).  A
-   tunnel endpoint, such as a MASQUE proxy, sees the tunneled packets
-   without the outer encapsulation.  If it implements the SCONE network
-   element function, it can identify the inner flow's SCONE packets and
-   provide throughput advice to that flow, as any other SCONE-capable
-   network element on the path of that flow can.  If the MASQUE client
-   is not also the endpoint of the end-to-end QUIC connection, the
-   tunnel egress might consider the throughput advice of the outer
-   tunnel if providing throughput advice on the inner SCONE-enabled
-   flows.
+   If a tunnel encrypts the traffic it carries, network elements between
+   the tunnel endpoints cannot see the inner SCONE packets, and the
+   inner flow receives no throughput advice from them.  A tunnel
+   endpoint that implements the SCONE network element function can still
+   provide throughput advice to the inner flow.  If the encapsulation is
+   not encrypted, only a network element configured to parse the
+   encapsulation headers can identify the inner SCONE packets.  In
+   either case, receiving no throughput advice does not mean that no
+   limits apply on the path (Section 5.4 of [SCONE]).
 
-   When a tunnel carries multiple end-to-end flows, throughput advice on
-   the tunnel applies to the tunnel as a whole.  A tunnel endpoint can
-   provide separate throughput advice to an inner flow, which applies to
-   that flow only.  Which inner flows receive throughput advice is a
-   matter of local policy at the tunnel endpoint.  If a tunnel endpoint
-   is also the application endpoint, a QUIC flow tunneled in QUIC might
-   therefore have multiple, independent pieces of throughput advice.
+   SCONE is negotiated by QUIC endpoints, so a tunnel can use SCONE only
+   if the tunnel is itself a QUIC connection, such as one using MASQUE
+   [I-D.schinazi-masque-proxy].  QUIC flows that the tunnel carries can
+   also use SCONE.  When such a tunnel carries one SCONE-capable flow, a
+   SCONE-capable network element on the path of the tunnel can provide
+   throughput advice only to the tunnel, which is the outermost flow
+   (Section 3.3 of [SCONE]).  As for any tunnel, a tunnel endpoint can
+   provide throughput advice to the inner flows.  This document does not
+   specify how it takes the tunnel's throughput advice into account.
+
+   When a tunnel carries multiple flows, throughput advice on the tunnel
+   applies to the tunnel as a whole.  Throughput advice that a tunnel
+   endpoint provides to an inner flow applies to that flow only.  Which
+   inner flows receive throughput advice is a matter of local policy at
+   the tunnel endpoint.  If a tunnel endpoint is also the application
+   endpoint, a QUIC flow tunneled in QUIC might therefore have multiple,
+   independent pieces of throughput advice.
 
    If only some of the traffic in the tunnel follows throughput advice,
    for example because the tunnel also carries traffic that does not use
    SCONE, the tunnel's throughput can exceed the throughput advice
-   provided for the tunnel (Section 3.5 of [SCONE]).  Any enforcement on
-   the tunnel needs to be the result of configuration or other
-   authorized administrative action, not of throughput advice observed
-   in SCONE packets received from other entities (Section 7.2.1 of
-   [SCONE]).
+   provided for the tunnel (Section 3.5 of [SCONE]).
 
    SCONE on a QUIC-based tunnel can also enable throughput advice for
    tunneled non-QUIC traffic, but only if there is an interface or
-   mechanism in the tunnel that provides the throughput advice to the
-   application.
+   mechanism at the tunnel endpoint that provides the throughput advice
+   to the application.
 
 3.14.  Interworking with Other Congestion Management Mechanisms
 
@@ -613,12 +615,17 @@ Table of Contents
 
 6.1.  Normative References
 
+   [QUIC]     Iyengar, J., Ed. and M. Thomson, Ed., "QUIC: A UDP-Based
+              Multiplexed and Secure Transport", RFC 9000,
+              DOI 10.17487/RFC9000, May 2021,
+              <https://www.rfc-editor.org/rfc/rfc9000>.
+
    [SCONE]    Thomson, M., Huitema, C., Oku, K., Joras, M., and L. M.
               Ihlar, "Standard Communication with Network Elements
               (SCONE) Protocol", Work in Progress, Internet-Draft,
-              draft-ietf-scone-protocol-10, 28 October 2026,
+              draft-ietf-scone-protocol-11, 16 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-scone-
-              protocol-10>.
+              protocol-11>.
 
 6.2.  Informative References
 
