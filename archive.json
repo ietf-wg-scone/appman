@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-24T09:14:55.642075+00:00",
+  "timestamp": "2026-12-04T00:36:27.291183+00:00",
   "repo": "ietf-wg-scone/appman",
   "labels": [
     {
@@ -1616,15 +1616,15 @@
       "id": "I_kwDOPxzXgc8AAAABefk4_Q",
       "title": "Gorry's -03 review: advice timing and expiry (Sections 3.6, 3.8)",
       "url": "https://github.com/ietf-wg-scone/appman/issues/118",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "smishra1200",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "From Gorry Fairhurst's review of -03 on the SCONE list:\nhttps://mailarchive.ietf.org/arch/msg/scone/Zhk2YutZbsiSCAzHtiu3BS77vto/\n\n> Section 3.6\n>\n> It was my understanding, correct me if wrong, that more frequent SCONE advice can reduce the time an endpoint takes to detect a reduction in the throughput advice, but that it does not reduce the time to respond to an increase, which strictly depends on old advice expiring after the monitoring interval?\n\n> Section 3.8\n>\n> /If no SCONE-capable element is present on the path/ ... true, but also if a SCONE-capable network element does not update the endpoint (due to loosing flow context; packet loss; or any other reason)\n",
       "createdAt": "2026-11-12T02:29:03Z",
-      "updatedAt": "2026-11-12T02:29:03Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-01T22:55:31Z",
+      "closedAt": "2026-12-01T22:55:31Z",
       "comments": []
     },
     {
@@ -1658,6 +1658,30 @@
       "updatedAt": "2026-11-12T02:32:04Z",
       "closedAt": null,
       "comments": []
+    },
+    {
+      "number": 125,
+      "id": "I_kwDOPxzXgc8AAAABkVteig",
+      "title": "Guidance on how far above the throughput advice to set the enforced rate (Section 3.11)",
+      "url": "https://github.com/ietf-wg-scone/appman/issues/125",
+      "state": "OPEN",
+      "author": "smishra1200",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "At IETF 127, Chris Box asked for more quantitative guidance on how far above the SCONE throughput advice the enforced rate needs to be in unconditional rate enforcement mode (minutes-127-scone-00, action items).\n\n-03, Section 3.11:\n\n> the in-network enforced rate needs to be significantly higher than the SCONE throughput advice just to guard against worst case scenario.\n\nThe editor's copy (after #121) already partly addresses this by stating why the margin is needed:\n\n> Therefore, if unconditional rate enforcement is used, the enforced rate needs to be set well above the throughput advice, so that applications that follow the advice are not penalized by short-term rate variations such as bursts.\n\nThis text can be refined further by naming what the margin depends on in a given deployment. A single value is unlikely to apply across deployments.\n",
+      "createdAt": "2026-12-02T00:12:09Z",
+      "updatedAt": "2026-12-02T20:41:34Z",
+      "closedAt": null,
+      "comments": [
+        {
+          "author": "chris-box",
+          "authorAssociation": "NONE",
+          "body": "Thanks for opening the issue Sanjay.\n\nIn my view this document needs to provide actual numbers to the implementers, as a recommended starting point. I agree that it's good to describe what factors influence the size of the margin, but the SCONE working group is best placed to perform real-world measurements that allow us to set bounds on suitable margins.\n\nSCONE's 67s time window already offers huge flexibility for short-term bursts. Section 3.10 of this document requires rate monitoring to be over a time window of more than that, with a recommendation of 134s.\n\nI think 3.11's unconditional mode is saying a SCONE network element can implement a policer/shaper that permits ((n * advice / 8) * 134) bytes to pass through every 134 seconds.\n\nThis highlights we have a specification gap. Either the main protocol draft or this draft should define which elements of the IP packet are in scope for measuring the number of bytes consumed. Perhaps it should be the UDP payload that is counted, so we exclude IP and UDP headers from the calculation.\n\nThe question is then what do we recommend about the value of n?\nIs 1.1 ok? If not, why not?\nWhat about 1.2? 1.5? 2?\n\nThis question can be partly answered from theory. Unfortunately QUIC retransmissions are not detectable by a middlebox so n needs to incorporate a reasonable allowance for retransmission. Perhaps Matt can tell us the 99th centile loss rate he observes.\n\nWhatever the value determined from theory, we ought to measure it in practice to be sure. Measure a client that thinks it's well behaved, across a variety of network conditions from excellent & stable to poor and intermittent. How many payload bytes does it send, in comparison to the communicated advice?\n\nThen we will have a good basis on which to advise implementers.",
+          "createdAt": "2026-12-02T20:41:34Z",
+          "updatedAt": "2026-12-02T20:41:34Z"
+        }
+      ]
     }
   ],
   "pulls": [
@@ -15172,26 +15196,28 @@
     {
       "number": 116,
       "id": "PR_kwDOPxzXgc8AAAABMMnvJA",
-      "title": "Describe the document scope as manageability and operational considerations",
+      "title": "Use \"manageability and operational considerations\" in the title, abstract and Introduction",
       "url": "https://github.com/ietf-wg-scone/appman/pull/116",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "smishra1200",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
-      "body": "The abstract and Introduction describe the document as covering manageability considerations only, while the Section 3 heading and its first paragraph say \"manageability and operational considerations\", and sections such as Monitoring and Logging and Deployment Options are operational guidance. This aligns the abstract and both Introduction sentences with Section 3. It also adds \"Operational\" to the title and abbreviated title, which is the least important part of the change. The draft name is unchanged.\n",
+      "body": "The title, abbrev, abstract and Introduction now say \"manageability and operational considerations\", to be consistent with the document text and the Section 3 heading \"Manageability and Operational Considerations\". The docname is unchanged.\n",
       "createdAt": "2026-11-02T01:21:34Z",
-      "updatedAt": "2026-11-12T02:21:44Z",
+      "updatedAt": "2026-12-01T23:48:05Z",
       "baseRepository": "ietf-wg-scone/appman",
       "baseRefName": "main",
-      "baseRefOid": "f2c9bef018256d3375f09d1bd7f5f5631fa6d7d9",
+      "baseRefOid": "d9f88eef9e281554313f46314c630150652cf1a9",
       "headRepository": "ietf-wg-scone/appman",
       "headRefName": "operational-title",
-      "headRefOid": "c6aad8698bde5b1b38aa7a24d97db156f0c91631",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "e06ad2c24b61ab5172e2bad2305aa6dd2e5089a2",
+      "closedAt": "2026-12-01T23:48:05Z",
+      "mergedAt": "2026-12-01T23:48:05Z",
+      "mergedBy": "smishra1200",
+      "mergeCommit": {
+        "oid": "10f716e3cd212d2abb1d69be5695aeee610928fe"
+      },
       "comments": [
         {
           "author": "mirjak",
@@ -15292,24 +15318,26 @@
       "id": "PR_kwDOPxzXgc8AAAABO0OAHA",
       "title": "Advice timing and expiry from Gorry's -03 review",
       "url": "https://github.com/ietf-wg-scone/appman/pull/122",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "smishra1200",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "From Gorry Fairhurst's review of -03 on the SCONE list:\nhttps://mailarchive.ietf.org/arch/msg/scone/Zhk2YutZbsiSCAzHtiu3BS77vto/\n\n- **Section 3.6:** adds \"Updating early mainly helps when throughput advice decreases. The advice in effect is the lowest throughput advice received during the previous monitoring period. An increase in throughput advice therefore does not take effect until no lower advice has been received for a full monitoring period.\"\n- **Section 3.8:** adds \"The same applies on any path when no updated advice is received for a monitoring period, for example because a SCONE-capable network element no longer has the policy information for the flow, or because the SCONE packets carrying advice were lost.\"\n\nFixes #118\n",
       "createdAt": "2026-11-13T03:07:32Z",
-      "updatedAt": "2026-11-13T03:12:22Z",
+      "updatedAt": "2026-12-01T22:55:30Z",
       "baseRepository": "ietf-wg-scone/appman",
       "baseRefName": "main",
       "baseRefOid": "28c5c9bf4a98bfb0a88402d0e2f28eaefa9534f1",
       "headRepository": "ietf-wg-scone/appman",
       "headRefName": "gorry-118-advice-timing",
       "headRefOid": "c71cf184d3bffa9b610ffb7f5d8f33944c35fded",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-01T22:55:30Z",
+      "mergedAt": "2026-12-01T22:55:30Z",
+      "mergedBy": "smishra1200",
+      "mergeCommit": {
+        "oid": "d9f88eef9e281554313f46314c630150652cf1a9"
+      },
       "comments": [
         {
           "author": "smishra1200",
@@ -15386,15 +15414,15 @@
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
-      "body": "From Gorry Fairhurst's review of -03 on the SCONE list:\nhttps://mailarchive.ietf.org/arch/msg/scone/Zhk2YutZbsiSCAzHtiu3BS77vto/\n\n- **Section 3.13:** \"Using SCONE in tunnels and for QUIC-based tunnels in MASQUE\" becomes \"Tunnels and Encapsulation\".\n- New first paragraph on tunnels and encapsulation in general.\n- The QUIC-in-QUIC text now covers one tunneled flow first, then multiple flows in a tunnel, then enforcement ({{Section 7.2.1 of SCONE}}). It builds on the #115 text, reordered and in places reworded.\n- Stays in Section 3.13, so the protocol's pointer to Section 3.13 of SCONE-MAN still resolves.\n\n@gorryfair, this follows the structure you suggested. The \"fully encapsulated\" wording was already removed in #115.\n\n@martinthomson, this builds on your #115 text. Please check that the rewording keeps your meaning.\n\nFixes #120",
+      "body": "Rewrites Section 3.13 as \"Tunnels and Encapsulation\", following the IETF 127 discussion and the comments here. The text is the proposal posted on 11/19 (https://github.com/ietf-wg-scone/appman/pull/124#issuecomment-7029409435). Encrypted tunnels and unencrypted encapsulation are covered first, then QUIC-based tunnels such as MASQUE. The section number is unchanged, so the protocol's pointer to Section 3.13 of SCONE-MAN still resolves.\n\nFixes #120\n",
       "createdAt": "2026-11-15T22:46:33Z",
-      "updatedAt": "2026-11-21T03:19:36Z",
+      "updatedAt": "2026-12-03T10:32:28Z",
       "baseRepository": "ietf-wg-scone/appman",
       "baseRefName": "main",
-      "baseRefOid": "28c5c9bf4a98bfb0a88402d0e2f28eaefa9534f1",
+      "baseRefOid": "10f716e3cd212d2abb1d69be5695aeee610928fe",
       "headRepository": "ietf-wg-scone/appman",
       "headRefName": "gorry-120-tunnels",
-      "headRefOid": "643986bc4925d71fc870ee71072d8c8b6f728696",
+      "headRefOid": "8c3103715c6fa929ad25fbaeadef3561d1918e8d",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
@@ -15420,6 +15448,20 @@
           "body": "For me: The variant included here appears to capture the main important items. This seems like one possible way forward, thanks for looking at the various points!!!GorrySent from my iPhoneOn 19 Nov 2026, at 19:26, Sanjay Mishra ***@***.***> wrote:\ufeffsmishra1200 left a comment (ietf-wg-scone/appman#124)\r\nThanks @zaheduzzaman, @mirjak and @gorryfair. Here is a proposed rewrite of Section 3.13 that tries to address all your comments:\r\n## Tunnels and Encapsulation\r\n\r\nTunnels and other encapsulation are common in networks, for example for VPNs or\r\ntraffic engineering. A SCONE-capable network element can only provide throughput\r\nadvice to a flow if it can identify that flow's SCONE packets.\r\n\r\nIf a tunnel encrypts the traffic it carries, network elements between the tunnel\r\nendpoints cannot see the inner SCONE packets, and the inner flow receives no\r\nthroughput advice from them. The SCONE endpoints might not be aware of the tunnel.\r\nIf the encapsulation is not encrypted, only a network element configured to parse\r\nthe encapsulation headers can identify the inner SCONE packets.\r\n\r\nSCONE is negotiated by QUIC endpoints, so a tunnel can use SCONE only if the\r\ntunnel is itself a QUIC connection, such as one using MASQUE\r\n{{?I-D.schinazi-masque-proxy}}. QUIC flows that the tunnel carries can also use\r\nSCONE. When such a tunnel carries one SCONE-capable flow, a SCONE-capable network\r\nelement on the path of the tunnel can provide throughput advice only to the\r\ntunnel, which is the outermost flow ({{Section 3.3 of SCONE}}).\r\nA tunnel endpoint can also implement the SCONE network element function for the\r\ninner flows and provide throughput advice to them, as any other SCONE-capable\r\nnetwork element on their path can. This document does not specify how a tunnel\r\nendpoint takes the tunnel's throughput advice into account.\r\n\r\nWhen a tunnel carries multiple flows, throughput advice on the tunnel applies to\r\nthe tunnel as a whole. Throughput advice that a tunnel endpoint provides to an\r\ninner flow applies to that flow only. Which inner flows receive throughput advice\r\nis a matter of local policy at the tunnel endpoint. If a tunnel endpoint is also\r\nthe application endpoint, a QUIC flow tunneled in QUIC might therefore have\r\nmultiple, independent pieces of throughput advice.\r\n\r\nIf only some of the traffic in the tunnel follows throughput advice, for example\r\nbecause the tunnel also carries traffic that does not use SCONE, the tunnel's\r\nthroughput can exceed the throughput advice provided for the tunnel\r\n({{Section 3.5 of SCONE}}).\r\n\r\nSCONE on a QUIC-based tunnel can also enable throughput advice for tunneled non-QUIC\r\ntraffic, but only if there is an interface or mechanism at the tunnel endpoint\r\nthat provides the throughput advice to the application.\r\n@mirjak, happy to work from your text instead if you prefer.\r\n\r\n\u2014Reply to this email directly, view it on GitHub, or unsubscribe.You are receiving this because you were mentioned.Message ID: ***@***.***>",
           "createdAt": "2026-11-21T03:19:36Z",
           "updatedAt": "2026-11-21T03:19:36Z"
+        },
+        {
+          "author": "smishra1200",
+          "authorAssociation": "COLLABORATOR",
+          "body": "The proposed text is now in the PR. Please review; I plan to merge before -04 unless there are objections.",
+          "createdAt": "2026-12-02T00:23:17Z",
+          "updatedAt": "2026-12-02T00:23:17Z"
+        },
+        {
+          "author": "smishra1200",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Pushed an update addressing @mirjak's comments, and trimmed the section to the points that are not already covered elsewhere. @gorryfair, the aggregate case is covered by the tunnel following its advice like any other flow (Section 3.5 of the protocol draft). @zaheduzzaman, endpoints not seeing advice through an encrypted tunnel is covered by the encrypted-tunnel sentence. I plan to merge before -04 unless there are objections.",
+          "createdAt": "2026-12-02T23:08:27Z",
+          "updatedAt": "2026-12-02T23:08:27Z"
         }
       ],
       "reviews": [
@@ -15580,6 +15622,226 @@
               "body": "\"might\" because tunnels/encaps that use well-known headers would at least permit a suitably configured network element to inspect the SCONE packet, without saying whether that is likely (but for some encaps this is possible.) ",
               "createdAt": "2026-11-19T22:35:18Z",
               "updatedAt": "2026-11-19T22:35:19Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOPxzXgc8AAAABbqR22A",
+          "commit": {
+            "abbreviatedOid": "19f8819"
+          },
+          "author": "mirjak",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-02T13:01:52Z",
+          "updatedAt": "2026-12-02T13:01:52Z",
+          "comments": [
+            {
+              "originalPosition": 33,
+              "body": "I would much prefer to focus this on (encrypted) tunnels. We can simply say that non-encrypted encapsulation doesn't need any specific considerations: if the SCONE packet is visible, it can be used.",
+              "createdAt": "2026-12-02T13:01:52Z",
+              "updatedAt": "2026-12-02T13:01:52Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOPxzXgc8AAAABbqTOmw",
+          "commit": {
+            "abbreviatedOid": "19f8819"
+          },
+          "author": "mirjak",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-02T13:03:15Z",
+          "updatedAt": "2026-12-02T13:03:16Z",
+          "comments": [
+            {
+              "originalPosition": 42,
+              "body": "No it can not provide input to the inner flow. it can provide inout to the outflow and a network element can use that information to provide input to the inner flow. but directly impact a flow that is not visible is a wrong model.",
+              "createdAt": "2026-12-02T13:03:16Z",
+              "updatedAt": "2026-12-02T13:03:16Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOPxzXgc8AAAABbqajog",
+          "commit": {
+            "abbreviatedOid": "19f8819"
+          },
+          "author": "mirjak",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-02T13:10:46Z",
+          "updatedAt": "2026-12-02T13:10:47Z",
+          "comments": [
+            {
+              "originalPosition": 68,
+              "body": "I don\u2019t understand this sentence. The tunnel either adheres to the advice or not like any other flow. Why is it relevant with traffic is carried? Note that masque tunnels are even usually congestion control.",
+              "createdAt": "2026-12-02T13:10:47Z",
+              "updatedAt": "2026-12-02T13:10:47Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOPxzXgc8AAAABbzMiEw",
+          "commit": {
+            "abbreviatedOid": "8c31037"
+          },
+          "author": "smishra1200",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-02T23:02:28Z",
+          "updatedAt": "2026-12-02T23:02:28Z",
+          "comments": [
+            {
+              "originalPosition": 33,
+              "body": "Unencrypted encapsulation is now one sentence: no specific considerations apply.",
+              "createdAt": "2026-12-02T23:02:28Z",
+              "updatedAt": "2026-12-02T23:02:28Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOPxzXgc8AAAABbzOPUA",
+          "commit": {
+            "abbreviatedOid": "8c31037"
+          },
+          "author": "smishra1200",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-02T23:04:36Z",
+          "updatedAt": "2026-12-02T23:04:36Z",
+          "comments": [
+            {
+              "originalPosition": 42,
+              "body": "Removed. The QUIC tunnel paragraph now says the tunnel's advice reaches a tunnel endpoint, which can follow it like any other QUIC endpoint, and if it also acts as a network element for the inner flows, it might use that advice as input. How is left to local policy.",
+              "createdAt": "2026-12-02T23:04:36Z",
+              "updatedAt": "2026-12-02T23:04:36Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOPxzXgc8AAAABbzPGig",
+          "commit": {
+            "abbreviatedOid": "8c31037"
+          },
+          "author": "smishra1200",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-02T23:05:54Z",
+          "updatedAt": "2026-12-02T23:05:54Z",
+          "comments": [
+            {
+              "originalPosition": 68,
+              "body": "Removed.",
+              "createdAt": "2026-12-02T23:05:54Z",
+              "updatedAt": "2026-12-02T23:05:54Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOPxzXgc8AAAABb3sYNg",
+          "commit": {
+            "abbreviatedOid": "19f8819"
+          },
+          "author": "gorryfair",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-03T07:22:15Z",
+          "updatedAt": "2026-12-03T07:22:15Z",
+          "comments": [
+            {
+              "originalPosition": 68,
+              "body": "A tunnel can carry a traffic aggregate that consists of multiple flows. Then it is possible a portion of the tunnelled traffic traffic contains updated SCONE rate advice (and only these flows can adapt their rate). The other flows carried by the tunnel might not react - thereby, the aggregate behaviour would only partially react to the advice. For me, this would be an operational consideration when the outer tunnel flow is subject to policing/enforcement.",
+              "createdAt": "2026-12-03T07:22:15Z",
+              "updatedAt": "2026-12-03T07:22:16Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOPxzXgc8AAAABb4oAGg",
+          "commit": {
+            "abbreviatedOid": "8c31037"
+          },
+          "author": "mirjak",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-03T08:41:15Z",
+          "updatedAt": "2026-12-03T08:41:15Z",
+          "comments": [
+            {
+              "originalPosition": 49,
+              "body": "I don\u2019t think this \u201cwhen\u201d condition is needed. A masque tuners could even use scone if none of the inner flows scone enabled.",
+              "createdAt": "2026-12-03T08:41:15Z",
+              "updatedAt": "2026-12-03T08:41:15Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOPxzXgc8AAAABb5dg5A",
+          "commit": {
+            "abbreviatedOid": "8c31037"
+          },
+          "author": "gorryfair",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-03T09:40:23Z",
+          "updatedAt": "2026-12-03T09:40:24Z",
+          "comments": [
+            {
+              "originalPosition": 49,
+              "body": "@mirja Indeed it could, but then if teh on-path Network Element enforces the SCONE policy, your case would result in a non-compliant flow, that might then be policed. \nIf we can call-out the single flow case as an example - we can at least explain a case where the flow tunnel with the outer and inner SCONE usage still conform to the expectations of a policing network element.",
+              "createdAt": "2026-12-03T09:40:23Z",
+              "updatedAt": "2026-12-03T09:40:24Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOPxzXgc8AAAABb6CdqA",
+          "commit": {
+            "abbreviatedOid": "8c31037"
+          },
+          "author": "mirjak",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-03T10:17:13Z",
+          "updatedAt": "2026-12-03T10:17:13Z",
+          "comments": [
+            {
+              "originalPosition": 49,
+              "body": "I don't think we should go in further detail here. If the tunnel enables SCONE, it's for the tunnel endpoint to consume the scone signal and decide what to do with it. If there is only one scone-enabled flow in the tunnel, it could work to just provide the signal to the inner flow. If not, we don't have good advice. As an example, I guess the tunnel egress could also tell the tunnel ingress what the scone signal was and the ingress enforces it by throttling. I don't know why you would want to do that and I don't think that is a good use case for scone. But what I'm saying is, that it is for the tunnel endpoint to decide how to use that signal and there is not automatically a one-to-one translation to any inner flow and we should not give that impression. There are other ways to consume the signal, and even if you apply it to one or more inner flow(s) in some way, the logical model is that the endpoint consumes it and then does somethings else where the signal might be an input to that policy decision. ",
+              "createdAt": "2026-12-03T10:17:13Z",
+              "updatedAt": "2026-12-03T10:17:13Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOPxzXgc8AAAABb6RSHw",
+          "commit": {
+            "abbreviatedOid": "8c31037"
+          },
+          "author": "zaheduzzaman",
+          "authorAssociation": "NONE",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-03T10:32:28Z",
+          "updatedAt": "2026-12-03T10:32:28Z",
+          "comments": [
+            {
+              "originalPosition": 49,
+              "body": "A tunnel that enables SCONE does not automatically imply that inner flows in the tunnel support SCONE and they are expecting SCONE packets. Hence, I would not just say anything about passing rate advice to the inner flows. if the inner flows are SCONE capable then the tunneling end points might want to pass that rate advice, but I don't know if they would do. So, here I would just say if the tunnels are itself QUIC connections and can have SCONE on that tunnel. How the tunnel end points apply the rate advice is implementation and use case dependent and not covered in the document. ",
+              "createdAt": "2026-12-03T10:32:28Z",
+              "updatedAt": "2026-12-03T10:32:28Z"
             }
           ]
         }
