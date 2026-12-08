@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-06T06:46:41.111252+00:00",
+  "timestamp": "2026-12-08T10:29:00.861680+00:00",
   "repo": "ietf-wg-scone/appman",
   "labels": [
     {
@@ -1671,7 +1671,7 @@
       "labels": [],
       "body": "At IETF 127, Chris Box asked for more quantitative guidance on how far above the SCONE throughput advice the enforced rate needs to be in unconditional rate enforcement mode (minutes-127-scone-00, action items).\n\n-03, Section 3.11:\n\n> the in-network enforced rate needs to be significantly higher than the SCONE throughput advice just to guard against worst case scenario.\n\nThe editor's copy (after #121) already partly addresses this by stating why the margin is needed:\n\n> Therefore, if unconditional rate enforcement is used, the enforced rate needs to be set well above the throughput advice, so that applications that follow the advice are not penalized by short-term rate variations such as bursts.\n\nThis text can be refined further by naming what the margin depends on in a given deployment. A single value is unlikely to apply across deployments.\n",
       "createdAt": "2026-12-02T00:12:09Z",
-      "updatedAt": "2026-12-04T18:11:34Z",
+      "updatedAt": "2026-12-08T02:55:48Z",
       "closedAt": null,
       "comments": [
         {
@@ -1680,6 +1680,13 @@
           "body": "Thanks for opening the issue Sanjay.\n\nIn my view this document needs to provide actual numbers to the implementers, as a recommended starting point. I agree that it's good to describe what factors influence the size of the margin, but the SCONE working group is best placed to perform real-world measurements that allow us to set bounds on suitable margins.\n\nSCONE's 67s time window already offers huge flexibility for short-term bursts. Section 3.10 of this document requires rate monitoring to be over a time window of more than that, with a recommendation of 134s.\n\nI think 3.11's unconditional mode is saying a SCONE network element can implement a policer/shaper that permits ((n * advice / 8) * 134) bytes to pass through every 134 seconds.\n\nThis highlights we have a specification gap. Either the main protocol draft or this draft should define which elements of the IP packet are in scope for measuring the number of bytes consumed. Perhaps it should be the UDP payload that is counted, so we exclude IP and UDP headers from the calculation.\n\nThe question is then what do we recommend about the value of n?\nIs 1.1 ok? If not, why not?\nWhat about 1.2? 1.5? 2?\n\nThis question can be partly answered from theory. Unfortunately QUIC retransmissions are not detectable by a middlebox so n needs to incorporate a reasonable allowance for retransmission. Perhaps Matt can tell us the 99th centile loss rate he observes.\n\nWhatever the value determined from theory, we ought to measure it in practice to be sure. Measure a client/server pair that are intended to be well behaved, across a variety of network conditions from excellent & stable to poor and intermittent. How many payload bytes does it send, in comparison to the communicated advice?\n\nThen we will have a good basis on which to advise implementers.",
           "createdAt": "2026-12-02T20:41:34Z",
           "updatedAt": "2026-12-04T18:11:34Z"
+        },
+        {
+          "author": "smishra1200",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Hi Chris, a recommended value for the margin risks penalizing the flows Section 3.11 is meant to protect, because a value that fits one network can be too tight for another. Even over the 134-second window in Section 3.10, the margin depends on the enforcer's burst tolerance, on how bursty the application is, and on retransmissions, which a network element cannot distinguish from new data (RFC 9312, Sections 2.7 and 4.1).\n\nA PR can name these factors without recommending a value. If measurements become available, an observed range for a stated enforcer configuration could be added as an example.",
+          "createdAt": "2026-12-08T02:48:46Z",
+          "updatedAt": "2026-12-08T02:55:48Z"
         }
       ]
     }
@@ -15416,13 +15423,13 @@
       "labels": [],
       "body": "Rewrites Section 3.13 as \"Tunnels and Encapsulation\", following the IETF 127 discussion and the comments here. The text is the proposal posted on 11/19 (https://github.com/ietf-wg-scone/appman/pull/124#issuecomment-7029409435). Encrypted tunnels and unencrypted encapsulation are covered first, then QUIC-based tunnels such as MASQUE. The section number is unchanged, so the protocol's pointer to Section 3.13 of SCONE-MAN still resolves.\n\nFixes #120\n",
       "createdAt": "2026-11-15T22:46:33Z",
-      "updatedAt": "2026-12-03T10:32:28Z",
+      "updatedAt": "2026-12-08T03:38:34Z",
       "baseRepository": "ietf-wg-scone/appman",
       "baseRefName": "main",
       "baseRefOid": "10f716e3cd212d2abb1d69be5695aeee610928fe",
       "headRepository": "ietf-wg-scone/appman",
       "headRefName": "gorry-120-tunnels",
-      "headRefOid": "8c3103715c6fa929ad25fbaeadef3561d1918e8d",
+      "headRefOid": "82d883e11ab0001bd0b15a4f08e546a52b3acdcc",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
@@ -15842,6 +15849,46 @@
               "body": "A tunnel that enables SCONE does not automatically imply that inner flows in the tunnel support SCONE and they are expecting SCONE packets. Hence, I would not just say anything about passing rate advice to the inner flows. if the inner flows are SCONE capable then the tunneling end points might want to pass that rate advice, but I don't know if they would do. So, here I would just say if the tunnels are itself QUIC connections and can have SCONE on that tunnel. How the tunnel end points apply the rate advice is implementation and use case dependent and not covered in the document. ",
               "createdAt": "2026-12-03T10:32:28Z",
               "updatedAt": "2026-12-03T10:32:28Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOPxzXgc8AAAABc5HUGw",
+          "commit": {
+            "abbreviatedOid": "82d883e"
+          },
+          "author": "smishra1200",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-08T03:36:05Z",
+          "updatedAt": "2026-12-08T03:36:06Z",
+          "comments": [
+            {
+              "originalPosition": 49,
+              "body": "Removed the \"when\" condition, and the paragraph now says how the tunnel endpoint uses the advice depends on the implementation and use case and is not specified in this document.",
+              "createdAt": "2026-12-08T03:36:05Z",
+              "updatedAt": "2026-12-08T03:36:06Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOPxzXgc8AAAABc5IeqQ",
+          "commit": {
+            "abbreviatedOid": "82d883e"
+          },
+          "author": "smishra1200",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-08T03:38:34Z",
+          "updatedAt": "2026-12-08T03:38:34Z",
+          "comments": [
+            {
+              "originalPosition": 68,
+              "body": "Thanks Gorry. I think the aggregate case is already covered in two places. The last paragraph of Section 3.13 says advice applies to the tunnel as a whole, and Section 3.5 of draft-ietf-scone-protocol-11 covers the case where only some of the flows inside the tunnel react. To avoid repeating the protocol draft in appman, are you OK leaving it there?",
+              "createdAt": "2026-12-08T03:38:34Z",
+              "updatedAt": "2026-12-08T03:38:34Z"
             }
           ]
         }
