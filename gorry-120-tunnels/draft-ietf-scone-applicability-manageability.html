@@ -25,17 +25,17 @@ communication networks utilizing the Standard Communication with Network Element
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.14.10
-    ConfigArgParse 1.10.1
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.14.7
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.4
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-ietf-scone-applicability-manageability.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1055,7 +1055,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Mishra, et al.</td>
-<td class="center">Expires 5 June 2027</td>
+<td class="center">Expires 11 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1068,12 +1068,12 @@ svg {
 <dd class="internet-draft">draft-ietf-scone-applicability-manageability-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-02" class="published">2 December 2026</time>
+<time datetime="2026-12-08" class="published">8 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-05">5 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-11">11 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1133,7 +1133,7 @@ communication networks utilizing the Standard Communication with Network Element
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 5 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 11 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1680,16 +1680,12 @@ element configured to parse the encapsulation headers can identify the inner SCO
 packets, and no specific considerations apply.<a href="#section-3.13-2" class="pilcrow">¶</a></p>
 <p id="section-3.13-3">Because SCONE works only with QUIC, a tunnel can use it only if the tunnel is
 itself a QUIC connection, such as one using MASQUE <span>[<a href="#I-D.schinazi-masque-proxy" class="cite xref">I-D.schinazi-masque-proxy</a>]</span>.
-SCONE can then be used both on the tunnel and on the QUIC flows it carries. When
-such a tunnel carries one SCONE-capable flow, a SCONE-capable network element on
-the path of the tunnel can provide throughput advice only to the tunnel, which is
-the outermost flow (<span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-scone-protocol-11#section-3.3" class="relref">Section 3.3</a> of [<a href="#SCONE" class="cite xref">SCONE</a>]</span>). The tunnel's throughput advice
-reaches a tunnel endpoint, which can follow it like any other QUIC endpoint. If it
-also acts as a SCONE network element for the inner flows, it might use the
-tunnel's advice as input when providing throughput advice to the inner flows.
-Which inner flows receive throughput advice, and how the tunnel's advice is taken
-into account, is a matter of local policy at the tunnel endpoint and is not
-specified in this document.<a href="#section-3.13-3" class="pilcrow">¶</a></p>
+SCONE can then be used both on the tunnel and on the QUIC flows it carries. A
+SCONE-capable network element on the path of the tunnel can provide throughput
+advice only to the tunnel, which is the outermost flow (<span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-scone-protocol-11#section-3.3" class="relref">Section 3.3</a> of [<a href="#SCONE" class="cite xref">SCONE</a>]</span>).
+The tunnel endpoint that receives this advice can follow it like any other QUIC
+endpoint. How the tunnel endpoint uses that advice depends on the implementation
+and use case and is not specified in this document.<a href="#section-3.13-3" class="pilcrow">¶</a></p>
 <p id="section-3.13-4">Throughput advice from a network element on the path of a tunnel applies to the
 tunnel as a whole, not to any inner flow (<span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-scone-protocol-11#section-3.3" class="relref">Section 3.3</a> of [<a href="#SCONE" class="cite xref">SCONE</a>]</span>). If a tunnel
 endpoint is also the application endpoint, a QUIC flow tunneled in QUIC can have
