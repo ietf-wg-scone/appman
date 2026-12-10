@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-08T10:29:00.861680+00:00",
+  "timestamp": "2026-12-10T13:54:00.488479+00:00",
   "repo": "ietf-wg-scone/appman",
   "labels": [
     {
@@ -1671,7 +1671,7 @@
       "labels": [],
       "body": "At IETF 127, Chris Box asked for more quantitative guidance on how far above the SCONE throughput advice the enforced rate needs to be in unconditional rate enforcement mode (minutes-127-scone-00, action items).\n\n-03, Section 3.11:\n\n> the in-network enforced rate needs to be significantly higher than the SCONE throughput advice just to guard against worst case scenario.\n\nThe editor's copy (after #121) already partly addresses this by stating why the margin is needed:\n\n> Therefore, if unconditional rate enforcement is used, the enforced rate needs to be set well above the throughput advice, so that applications that follow the advice are not penalized by short-term rate variations such as bursts.\n\nThis text can be refined further by naming what the margin depends on in a given deployment. A single value is unlikely to apply across deployments.\n",
       "createdAt": "2026-12-02T00:12:09Z",
-      "updatedAt": "2026-12-08T02:55:48Z",
+      "updatedAt": "2026-12-09T22:50:14Z",
       "closedAt": null,
       "comments": [
         {
@@ -15423,7 +15423,7 @@
       "labels": [],
       "body": "Rewrites Section 3.13 as \"Tunnels and Encapsulation\", following the IETF 127 discussion and the comments here. The text is the proposal posted on 11/19 (https://github.com/ietf-wg-scone/appman/pull/124#issuecomment-7029409435). Encrypted tunnels and unencrypted encapsulation are covered first, then QUIC-based tunnels such as MASQUE. The section number is unchanged, so the protocol's pointer to Section 3.13 of SCONE-MAN still resolves.\n\nFixes #120\n",
       "createdAt": "2026-11-15T22:46:33Z",
-      "updatedAt": "2026-12-08T03:38:34Z",
+      "updatedAt": "2026-12-08T13:03:40Z",
       "baseRepository": "ietf-wg-scone/appman",
       "baseRefName": "main",
       "baseRefOid": "10f716e3cd212d2abb1d69be5695aeee610928fe",
@@ -15469,6 +15469,13 @@
           "body": "Pushed an update addressing @mirjak's comments, and trimmed the section to the points that are not already covered elsewhere. @gorryfair, the aggregate case is covered by the tunnel following its advice like any other flow (Section 3.5 of the protocol draft). @zaheduzzaman, endpoints not seeing advice through an encrypted tunnel is covered by the encrypted-tunnel sentence. I plan to merge before -04 unless there are objections.",
           "createdAt": "2026-12-02T23:08:27Z",
           "updatedAt": "2026-12-02T23:08:27Z"
+        },
+        {
+          "author": "mirjak",
+          "authorAssociation": "CONTRIBUTOR",
+          "body": "Thanks! This looks really good now. I thinking covers all the cases without say to much about things where we can\u2019t give proper advise! ",
+          "createdAt": "2026-12-08T13:03:40Z",
+          "updatedAt": "2026-12-08T13:03:40Z"
         }
       ],
       "reviews": [
@@ -15893,6 +15900,32 @@
           ]
         }
       ]
+    },
+    {
+      "number": 126,
+      "id": "PR_kwDOPxzXgc8AAAABVlqkqw",
+      "title": "Add verbiage on the margin for unconditional rate enforcement",
+      "url": "https://github.com/ietf-wg-scone/appman/pull/126",
+      "state": "OPEN",
+      "author": "smishra1200",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Section 3.11 says the enforced rate needs to be \"well above\" the throughput advice but not how far. This says it depends on the network and the applications, and that the document does not recommend a specific value.\n\nFixes #125",
+      "createdAt": "2026-12-09T22:50:12Z",
+      "updatedAt": "2026-12-09T22:50:12Z",
+      "baseRepository": "ietf-wg-scone/appman",
+      "baseRefName": "main",
+      "baseRefOid": "10f716e3cd212d2abb1d69be5695aeee610928fe",
+      "headRepository": "ietf-wg-scone/appman",
+      "headRefName": "issue125-margin",
+      "headRefOid": "5363f94de327e638460f0625bdf9b1294f3407a7",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
     }
   ]
 }
