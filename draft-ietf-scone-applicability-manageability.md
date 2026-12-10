@@ -426,36 +426,32 @@ new data paths, e.g. using tunnels, nor introducing any additional routing overh
 Similarly, operators are not required to deploy any additional out-of-band signaling interfaces.
 
 
-## Using SCONE in tunnels and for QUIC-based tunnels in MASQUE
+## Tunnels and Encapsulation
 
-SCONE does not depend on MASQUE or any other tunneling mechanism but it can be used in tunneling scenarios if desired.
-When traffic is tunneled on the network path, such as when using MASQUE {{?I-D.schinazi-masque-proxy}},
-SCONE can be carried on the inner traffic but can also be used on a QUIC-based tunnel itself.
+Tunnels and other encapsulation are common in networks, for example for VPNs or
+traffic engineering. A SCONE-capable network element can only provide throughput
+advice to a flow if it can identify that flow's SCONE packets.
 
-If the inner traffic is SCONE-capable, each tunnel endpoint
-can be a SCONE-capable network element. In this case, as the tunnel endpoints have visibility into
-the demultiplexed tunneled traffic, throughput advice can be applied to individual tunneled flows.
-Which tunneled flows receive throughput advice is a matter of local policy at the network element.
+If a tunnel encrypts the traffic it carries, network elements between the tunnel
+endpoints cannot see the inner SCONE packets, and the inner flow receives no
+throughput advice from them. If the encapsulation is not encrypted, a network
+element configured to parse the encapsulation headers can identify the inner SCONE
+packets, and no specific considerations apply.
 
-If a MASQUE tunnel uses a SCONE-enabled QUIC connection,
-and a SCONE-capable network element is on the path of that connection,
-that network element can only provide throughput advice to the outermost flow,
-that is, the tunnel, which might carry multiple end-to-end flows
-(see {{Section 3.3 of SCONE}}).
+Because SCONE works only with QUIC, a tunnel can use it only if the tunnel is
+itself a QUIC connection, such as one using MASQUE {{?I-D.schinazi-masque-proxy}}.
+SCONE can then be used both on the tunnel and on the QUIC flows it carries. A
+SCONE-capable network element on the path of the tunnel can provide throughput
+advice only to the tunnel, which is the outermost flow ({{Section 3.3 of SCONE}}).
+The tunnel endpoint that receives this advice can follow it like any other QUIC
+endpoint. How the tunnel endpoint uses that advice depends on the implementation
+and use case and is not specified in this document.
 
-Where flows are tunneled, throughput advice applies to the flow to which it was attached only.
-If a tunnel endpoint is also the application endpoint,
-this might mean that a QUIC flow that is tunneled in QUIC
-might have multiple, independent pieces of throughput advice.
-
-If the MASQUE client is not also the endpoint of the end-to-end QUIC connection, the tunnel egress
-might consider the throughput advice of the outer tunnel if providing throughput advice on
-the inner SCONE-enabled flows.
-
-Using SCONE on a MASQUE QUIC tunnel connection can enable throughput advice also for tunneled
-non-QUIC traffic, however, this can only be applied if there is an interface or mechanism in the
-tunnel that provides the throughput advice to the application.
-
+Throughput advice from a network element on the path of a tunnel applies to the
+tunnel as a whole, not to any inner flow ({{Section 3.3 of SCONE}}). If a tunnel
+endpoint is also the application endpoint, a QUIC flow tunneled in QUIC can have
+two independent pieces of throughput advice: one for the tunnel and one for the
+inner flow.
 
 ## Interworking with Other Congestion Management Mechanisms
 
