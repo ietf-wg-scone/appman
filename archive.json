@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-10T13:54:00.488479+00:00",
+  "timestamp": "2026-12-13T12:40:21.174588+00:00",
   "repo": "ietf-wg-scone/appman",
   "labels": [
     {
@@ -1648,15 +1648,15 @@
       "id": "I_kwDOPxzXgc8AAAABefnJ4A",
       "title": "Gorry's -03 review: tunnels and encapsulation (Section 3.13)",
       "url": "https://github.com/ietf-wg-scone/appman/issues/120",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "smishra1200",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "From Gorry Fairhurst's review of -03 on the SCONE list:\nhttps://mailarchive.ietf.org/arch/msg/scone/Zhk2YutZbsiSCAzHtiu3BS77vto/\n\n> Section 3.13+ Missing mention of simple tunnels\n>\n> - I still think that there really ought to be a short section on \"tunnels and encapsulation\" in general. Encapsulating protocols is common, as is the use of tunnels for traffic engineering, VPN, etc. I'd love to see a very short section that calls out that using a tunnel/encaps can result in making it harder (or impossible) for the network element to locate a SCONE Packet, and if it fails to observe the packet, then the flow will not receive SCONE throughput advice.\n\n> Section 3.13\n>\n> I have various comments on this section and a plea for a better structure.\n>\n> - So, when the SCONE packet is tunnelled over SCONE we have an important use case. MASQUE is a concrete example of this, but not the only possibility, and although we really ought to have text on MASQUE, most of this text is not specifically MASQUE, it is about a QUIC in QUIC tunnel. Could we clarify that please?\n>\n> - I do not understand the words  /fully encapsulated/ - could this be explained?\n>\n> - I expect the current text covers aggregation of multiple SCONE flows within a single QUIC flow in more than one para in this section - and really I think it would be much clearer if the section first said what happens if there is a single SCONE flow within the tunnel, and how the advice could be updated when the tunnel egress is a SCONE Network Element.\n>\n> - Separately we I wonder if the draft can then say  what is the implication if there is additional traffic in the tunnel and the tunnel enables SCONE, this is OK, but if there is a policy to control use of SCONE, this could result in the aggregate exceeding the throughput advice.\n>\n> - Then finally, I'd love to see text that gathers the advice on how to treat aggregates of more than one SCONE flow. Again, this might (or might not) result in a compliant SCONE tunnel. When the tunnel egress is a SCONE Network Element, I thin k we ought to apply advice on the multiple inner SCONE flows, and to say what are the expectations for policing.\n>\n> - I don't think the approach is a problem - but I am worried that too many variations  in operation could result in paths that are difficult to test!\n",
       "createdAt": "2026-11-12T02:32:04Z",
-      "updatedAt": "2026-11-12T02:32:04Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-10T16:08:26Z",
+      "closedAt": "2026-12-10T16:08:26Z",
       "comments": []
     },
     {
@@ -1671,7 +1671,7 @@
       "labels": [],
       "body": "At IETF 127, Chris Box asked for more quantitative guidance on how far above the SCONE throughput advice the enforced rate needs to be in unconditional rate enforcement mode (minutes-127-scone-00, action items).\n\n-03, Section 3.11:\n\n> the in-network enforced rate needs to be significantly higher than the SCONE throughput advice just to guard against worst case scenario.\n\nThe editor's copy (after #121) already partly addresses this by stating why the margin is needed:\n\n> Therefore, if unconditional rate enforcement is used, the enforced rate needs to be set well above the throughput advice, so that applications that follow the advice are not penalized by short-term rate variations such as bursts.\n\nThis text can be refined further by naming what the margin depends on in a given deployment. A single value is unlikely to apply across deployments.\n",
       "createdAt": "2026-12-02T00:12:09Z",
-      "updatedAt": "2026-12-09T22:50:14Z",
+      "updatedAt": "2026-12-10T16:26:19Z",
       "closedAt": null,
       "comments": [
         {
@@ -1687,6 +1687,13 @@
           "body": "Hi Chris, a recommended value for the margin risks penalizing the flows Section 3.11 is meant to protect, because a value that fits one network can be too tight for another. Even over the 134-second window in Section 3.10, the margin depends on the enforcer's burst tolerance, on how bursty the application is, and on retransmissions, which a network element cannot distinguish from new data (RFC 9312, Sections 2.7 and 4.1).\n\nA PR can name these factors without recommending a value. If measurements become available, an observed range for a stated enforcer configuration could be added as an example.",
           "createdAt": "2026-12-08T02:48:46Z",
           "updatedAt": "2026-12-08T02:55:48Z"
+        },
+        {
+          "author": "smishra1200",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@chris-box, #126 adds a sentence to Section 3.11 saying the document does not recommend a specific value, because the margin depends on the network and the applications using it. Comments on #126 are welcome.",
+          "createdAt": "2026-12-10T16:23:00Z",
+          "updatedAt": "2026-12-10T16:26:19Z"
         }
       ]
     }
@@ -15416,24 +15423,26 @@
       "id": "PR_kwDOPxzXgc8AAAABPZNrWg",
       "title": "Restructure Section 3.13 as \"Tunnels and Encapsulation\"",
       "url": "https://github.com/ietf-wg-scone/appman/pull/124",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "smishra1200",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Rewrites Section 3.13 as \"Tunnels and Encapsulation\", following the IETF 127 discussion and the comments here. The text is the proposal posted on 11/19 (https://github.com/ietf-wg-scone/appman/pull/124#issuecomment-7029409435). Encrypted tunnels and unencrypted encapsulation are covered first, then QUIC-based tunnels such as MASQUE. The section number is unchanged, so the protocol's pointer to Section 3.13 of SCONE-MAN still resolves.\n\nFixes #120\n",
       "createdAt": "2026-11-15T22:46:33Z",
-      "updatedAt": "2026-12-08T13:03:40Z",
+      "updatedAt": "2026-12-10T16:08:25Z",
       "baseRepository": "ietf-wg-scone/appman",
       "baseRefName": "main",
       "baseRefOid": "10f716e3cd212d2abb1d69be5695aeee610928fe",
       "headRepository": "ietf-wg-scone/appman",
       "headRefName": "gorry-120-tunnels",
       "headRefOid": "82d883e11ab0001bd0b15a4f08e546a52b3acdcc",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-10T16:08:24Z",
+      "mergedAt": "2026-12-10T16:08:24Z",
+      "mergedBy": "smishra1200",
+      "mergeCommit": {
+        "oid": "8df73441b350a2f7b963317634efb53ea0a1fa5b"
+      },
       "comments": [
         {
           "author": "zaheduzzaman",
@@ -15911,9 +15920,9 @@
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
-      "body": "Section 3.11 says the enforced rate needs to be \"well above\" the throughput advice but not how far. This says it depends on the network and the applications, and that the document does not recommend a specific value.\n\nFixes #125",
+      "body": "Section 3.11 says the enforced rate needs to be \"well above\" the throughput advice but not how far. This says it depends on the network and the applications, and that the document does not recommend a specific value.\n\nAddresses #125",
       "createdAt": "2026-12-09T22:50:12Z",
-      "updatedAt": "2026-12-09T22:50:12Z",
+      "updatedAt": "2026-12-10T16:23:52Z",
       "baseRepository": "ietf-wg-scone/appman",
       "baseRefName": "main",
       "baseRefOid": "10f716e3cd212d2abb1d69be5695aeee610928fe",
