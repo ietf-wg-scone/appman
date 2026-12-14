@@ -412,6 +412,7 @@ Unconditional rate enforcement mode:
   whereas an in-network rate limiter enforces a limit on all traffic without regard to those characteristics.
   Therefore, if unconditional rate enforcement is used, the enforced rate needs to be set well above the throughput advice,
   so that applications that follow the advice are not penalized by short-term rate variations such as bursts.
+  How far above depends on the network and the applications using it, so this document does not recommend a specific value.
   This mode does not require flow monitoring but may realize less network savings and may risk unwanted application impairments.
 
 
