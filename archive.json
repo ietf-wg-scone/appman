@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-13T12:40:21.174588+00:00",
+  "timestamp": "2026-12-15T19:04:42.079040+00:00",
   "repo": "ietf-wg-scone/appman",
   "labels": [
     {
@@ -1671,7 +1671,7 @@
       "labels": [],
       "body": "At IETF 127, Chris Box asked for more quantitative guidance on how far above the SCONE throughput advice the enforced rate needs to be in unconditional rate enforcement mode (minutes-127-scone-00, action items).\n\n-03, Section 3.11:\n\n> the in-network enforced rate needs to be significantly higher than the SCONE throughput advice just to guard against worst case scenario.\n\nThe editor's copy (after #121) already partly addresses this by stating why the margin is needed:\n\n> Therefore, if unconditional rate enforcement is used, the enforced rate needs to be set well above the throughput advice, so that applications that follow the advice are not penalized by short-term rate variations such as bursts.\n\nThis text can be refined further by naming what the margin depends on in a given deployment. A single value is unlikely to apply across deployments.\n",
       "createdAt": "2026-12-02T00:12:09Z",
-      "updatedAt": "2026-12-10T16:26:19Z",
+      "updatedAt": "2026-12-15T15:43:03Z",
       "closedAt": null,
       "comments": [
         {
@@ -1694,6 +1694,27 @@
           "body": "@chris-box, #126 adds a sentence to Section 3.11 saying the document does not recommend a specific value, because the margin depends on the network and the applications using it. Comments on #126 are welcome.",
           "createdAt": "2026-12-10T16:23:00Z",
           "updatedAt": "2026-12-10T16:26:19Z"
+        },
+        {
+          "author": "anooptomar29",
+          "authorAssociation": "COLLABORATOR",
+          "body": "I agree that we should avoid recommending a specific value as it would depend on many factors as stated above plus it would also depend on that \"SCONE advised bit-rate\" also. IMO we should let network and the application provider decide this. Mentioning specific value would restrict the options and may not help with the adoption of scone. ",
+          "createdAt": "2026-12-14T18:44:55Z",
+          "updatedAt": "2026-12-14T18:44:55Z"
+        },
+        {
+          "author": "anooptomar29",
+          "authorAssociation": "COLLABORATOR",
+          "body": "#126 LGTM as we don't have any data for specifying any specific value and current text keeps it flexible. ",
+          "createdAt": "2026-12-14T18:47:22Z",
+          "updatedAt": "2026-12-14T18:47:22Z"
+        },
+        {
+          "author": "chris-box",
+          "authorAssociation": "NONE",
+          "body": "> Even over the 134-second window in Section 3.10, the margin depends on the enforcer's burst tolerance, on how bursty the application is\n\nSurely if we advise configuring the enforcer's burst size to ((n * advice / 8) * 134) then it does not matter how bursty the application is. They can send all 134 seconds' worth at line rate, followed by silence, and it will be fine.\n\n> on retransmissions, which a network element cannot distinguish from new data (RFC 9312, Sections 2.7 and 4.1).\n\nThis is why I covered that above, suggesting that Matt shares the 99th centile retransmission rate he observes in order to set n appropriately.\n",
+          "createdAt": "2026-12-15T15:43:03Z",
+          "updatedAt": "2026-12-15T15:43:03Z"
         }
       ]
     }
@@ -15915,26 +15936,49 @@
       "id": "PR_kwDOPxzXgc8AAAABVlqkqw",
       "title": "Add verbiage on the margin for unconditional rate enforcement",
       "url": "https://github.com/ietf-wg-scone/appman/pull/126",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "smishra1200",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Section 3.11 says the enforced rate needs to be \"well above\" the throughput advice but not how far. This says it depends on the network and the applications, and that the document does not recommend a specific value.\n\nAddresses #125",
       "createdAt": "2026-12-09T22:50:12Z",
-      "updatedAt": "2026-12-10T16:23:52Z",
+      "updatedAt": "2026-12-14T18:49:58Z",
       "baseRepository": "ietf-wg-scone/appman",
       "baseRefName": "main",
       "baseRefOid": "10f716e3cd212d2abb1d69be5695aeee610928fe",
       "headRepository": "ietf-wg-scone/appman",
       "headRefName": "issue125-margin",
       "headRefOid": "5363f94de327e638460f0625bdf9b1294f3407a7",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-14T16:43:54Z",
+      "mergedAt": "2026-12-14T16:43:54Z",
+      "mergedBy": "smishra1200",
+      "mergeCommit": {
+        "oid": "358c03a742088566c4e666d0decdd082660e29af"
+      },
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOPxzXgc8AAAABeb0GjA",
+          "commit": {
+            "abbreviatedOid": "5363f94"
+          },
+          "author": "anooptomar29",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-14T18:49:58Z",
+          "updatedAt": "2026-12-14T18:49:58Z",
+          "comments": [
+            {
+              "originalPosition": 4,
+              "body": "LGTM.  Specifying a specific value w/o any field data would be restrictive and may not help with the SCONE adoption. ",
+              "createdAt": "2026-12-14T18:49:58Z",
+              "updatedAt": "2026-12-14T18:49:58Z"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
