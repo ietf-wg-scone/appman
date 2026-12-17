@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-15T19:04:42.079040+00:00",
+  "timestamp": "2026-12-17T05:18:35.001615+00:00",
   "repo": "ietf-wg-scone/appman",
   "labels": [
     {
@@ -1671,7 +1671,7 @@
       "labels": [],
       "body": "At IETF 127, Chris Box asked for more quantitative guidance on how far above the SCONE throughput advice the enforced rate needs to be in unconditional rate enforcement mode (minutes-127-scone-00, action items).\n\n-03, Section 3.11:\n\n> the in-network enforced rate needs to be significantly higher than the SCONE throughput advice just to guard against worst case scenario.\n\nThe editor's copy (after #121) already partly addresses this by stating why the margin is needed:\n\n> Therefore, if unconditional rate enforcement is used, the enforced rate needs to be set well above the throughput advice, so that applications that follow the advice are not penalized by short-term rate variations such as bursts.\n\nThis text can be refined further by naming what the margin depends on in a given deployment. A single value is unlikely to apply across deployments.\n",
       "createdAt": "2026-12-02T00:12:09Z",
-      "updatedAt": "2026-12-15T15:43:03Z",
+      "updatedAt": "2026-12-15T19:46:55Z",
       "closedAt": null,
       "comments": [
         {
@@ -1715,6 +1715,13 @@
           "body": "> Even over the 134-second window in Section 3.10, the margin depends on the enforcer's burst tolerance, on how bursty the application is\n\nSurely if we advise configuring the enforcer's burst size to ((n * advice / 8) * 134) then it does not matter how bursty the application is. They can send all 134 seconds' worth at line rate, followed by silence, and it will be fine.\n\n> on retransmissions, which a network element cannot distinguish from new data (RFC 9312, Sections 2.7 and 4.1).\n\nThis is why I covered that above, suggesting that Matt shares the 99th centile retransmission rate he observes in order to set n appropriately.\n",
           "createdAt": "2026-12-15T15:43:03Z",
           "updatedAt": "2026-12-15T15:43:03Z"
+        },
+        {
+          "author": "anooptomar29",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Specifying a specific value w/o any field data would be restrictive so IMHO we should avoid recommending a specific value. Moreover not sure why we are using 134-second window as a reference ? As per the protocol draft it can be any value equal or greater than 67 sec so 134 sec is one possible value but is not the only value. \n\n",
+          "createdAt": "2026-12-15T19:46:55Z",
+          "updatedAt": "2026-12-15T19:46:55Z"
         }
       ]
     }
